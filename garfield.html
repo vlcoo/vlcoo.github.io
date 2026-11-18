@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/index.css" type="text/css"/>
+    <link rel="icon" href="/assets/favicon_index.ico"/>
+    <title>garfield but he always burps at the end</title>
+
+    <script>
+        function getRandomInt(min, max) {
+            const minCeiled = Math.ceil(min);
+            const maxFloored = Math.floor(max);
+            return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
+        }
+
+        function newUrl() {
+            return "https://www.bgreco.net/garfield/panel.gif?urldate=" + (Math.random() > 0.5 ? getRandomInt(80, 100) : getRandomInt(0, 20)).toString().padStart(2, '0') + (getRandomInt(1, 13)).toString().padStart(2, '0') + (getRandomInt(1, 31)).toString().padStart(2, '0');
+        }
+
+        function generate() {
+            document.getElementById("panel3").hidden = true;
+            document.getElementById("panel1").src = newUrl() + "&frame=0";
+            document.getElementById("panel2").src = newUrl() + "&frame=1";
+            setTimeout(() => {document.getElementById("panel3").hidden = false;}, 400);
+        }
+
+        generate();
+    </script>
+    <style>
+        img.panel {
+
+        }
+    </style>
+</head>
+<body>
+<div class="block">
+    <h3>OK, here you go: a random Garfield strip where the punchline is always him eructing 8 times for no reason.</h3>
+    <p>Thank you Jacksfilms.</p>
+    <table>
+        <tr>
+            <td><img id="panel1" onerror="generate()" src="" class="panel"></td>
+            <td><img id="panel2" onerror="generate()" src="" class="panel"></td>
+            <td><img id="panel3" src="https://www.bgreco.net/garfield/panel.gif?urldate=160611&frame=0" class="panel"></td>
+        </tr>
+    </table>
+    <p>
+    <button onclick="generate()">Give me another one.</button>
+    <p style="opacity: 50%">This project uses images hosted by https://www.bgreco.net.</p>
+</div>
+</body>
+</html>
